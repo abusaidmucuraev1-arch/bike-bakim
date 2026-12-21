@@ -27,7 +27,7 @@ Alternatif: Python kuruluysa klasörde `python -m http.server 8000` çalıştır
 ## Test
 Node.js kuruluysa `node tests.js` komutunu çalıştırın.
 TV-01–TV-06 ve TV-09–TV-12 otomatik testlerdir. TV-07 için bir tarayıcı denemesi yapılmıştır.
-TV-08 (gerçek kullanıcı kullanılabilirlik testi) henüz doğrulanmamıştır.
+TV-08: öğrenci tek kullanıcı denemesinde arıza bildirim formunu 25 saniyede tamamladığını bildirmiştir (hedef ≤ 60 saniye). Bu sonuç kapsamlı bir kullanılabilirlik çalışması değildir.
 ## Sınırlamalar
 Veriler simüle edilmiştir; gerçek belediye bağlantısı yoktur. Mock API yerel JSON yanıtıdır.
 Roller eğitim amaçlı simüle edilmiştir; gerçek giriş veya sunucu tarafında güvenlik yoktur.
