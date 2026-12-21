@@ -1,0 +1,92 @@
+[
+  {
+    "id": "TV-01",
+    "name": "Arıza bildirimi",
+    "input": "5 İstanbul + 5 Amsterdam; geçerli konum ve açıklama",
+    "expected": "10/10 kayıt",
+    "observed": "10/10 (%100)",
+    "result": "PASS",
+    "ms": 2.883
+  },
+  {
+    "id": "TV-02",
+    "name": "Öncelik kuralları",
+    "input": "5 arıza türü × 2 şehir",
+    "expected": "10/10 doğru öncelik",
+    "observed": "10/10 (%100)",
+    "result": "PASS",
+    "ms": 0.108
+  },
+  {
+    "id": "TV-03",
+    "name": "İş emri eşleştirme",
+    "input": "10 arıza, bakım ekibi rolü",
+    "expected": "10/10 eşleşme, tekrar engellenir",
+    "observed": "10/10; tekrar engellendi",
+    "result": "PASS",
+    "ms": 0.899
+  },
+  {
+    "id": "TV-04",
+    "name": "Durum güncelleme",
+    "input": "Bir arıza: iş emri oluştur, başlat, tamamla",
+    "expected": "Bekliyor → İşlemde → Tamamlandı",
+    "observed": "3/3 durum doğru",
+    "result": "PASS",
+    "ms": 0.442
+  },
+  {
+    "id": "TV-05",
+    "name": "Onarım süresi hesaplama",
+    "input": "5 İstanbul + 5 Amsterdam tamamlanmış örnek görev",
+    "expected": "10/10 dakika hesabı doğru",
+    "observed": "10/10 (%100)",
+    "result": "PASS",
+    "ms": 0.366
+  },
+  {
+    "id": "TV-06",
+    "name": "Şehir karşılaştırma",
+    "input": "5 İstanbul, 5 Amsterdam tamamlanmış görev",
+    "expected": "İstanbul 186 dk; Amsterdam 156 dk",
+    "observed": "186 dk / 156 dk",
+    "result": "PASS",
+    "ms": 0.14
+  },
+  {
+    "id": "TV-09",
+    "name": "Geçersiz veri",
+    "input": "Boş açıklama; geçersiz koordinat; bilinmeyen tür",
+    "expected": "Kayıt reddedilir",
+    "observed": "3/3 reddedildi",
+    "result": "PASS",
+    "ms": 0.083
+  },
+  {
+    "id": "TV-10",
+    "name": "Rol sınırı",
+    "input": "Bisikletli iş emri oluşturur; ekip arıza bildirir",
+    "expected": "Yetkisiz işlemler reddedilir",
+    "observed": "3/3 reddedildi",
+    "result": "PASS",
+    "ms": 0.127
+  },
+  {
+    "id": "TV-11",
+    "name": "Tarih ve durum sınırı",
+    "input": "Geçersiz tarih; ters tarih; doğrudan tamamla",
+    "expected": "Hata döner, sıfır süre kabul edilir",
+    "observed": "Tüm sınır kontrolleri başarılı",
+    "result": "PASS",
+    "ms": 0.093
+  },
+  {
+    "id": "TV-12",
+    "name": "JSON veri aktarımı",
+    "input": "Örnek kayıtlar JSON olarak dönüştürülür",
+    "expected": "13 arıza, 12 iş emri ve ortalama korunur",
+    "observed": "13 arıza / 12 iş emri",
+    "result": "PASS",
+    "ms": 1.102
+  }
+]

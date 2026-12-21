@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIKE-BAKIM | Bisiklet Altyapısı Bakım Takibi</title>
+<meta name="description" content="P24 bisiklet altyapısı bakım takibi eğitim prototipi.">
+<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css">
+<script defer src="vendor/leaflet.js"></script><script defer src="model.js"></script><script defer src="script.js"></script>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="23" r="6.5"/><circle cx="28" cy="23" r="6.5"/><path d="M8 23l7-13 7 13H8l6-9h9l5 9M12 10h6M23 7h5l-5 7"/></g></svg><div><strong>BIKE-BAKIM</strong><small data-i="subtitle">Bisiklet altyapısı bakım takibi</small></div></div>
+ <div class="header-actions"><label class="role-label"><span data-i="role">Rol</span><select id="role"><option value="cyclist" data-i="cyclist">Bisikletli</option><option value="crew" data-i="crew">Bakım ekibi</option></select></label><button id="language" type="button" class="secondary">EN</button></div>
+</header>
+<main>
+ <section class="intro"><div><p class="eyebrow" data-i="pilot">P24 · Eğitim amaçlı pilot</p><h1 data-i="dashboard">Bakım takip panosu</h1><p data-i="intro">İstanbul ve Amsterdam'daki örnek arıza kayıtlarını ve bakım işlerini takip edin.</p></div><button id="newReport" class="primary" type="button"><span>＋</span> <span data-i="newReport">Arıza bildir</span></button></section>
+ <div class="notice" id="roleHint"></div>
+ <section class="stats" id="stats" aria-label="Özet"></section>
+ <section class="workspace">
+  <article class="panel map-panel"><div class="panel-head"><div><h2 data-i="map">Arıza haritası</h2><p data-i="mapHint">Şehri seçin, arıza noktasına tıklayarak detayları görün.</p></div><div class="city-toggle" id="cityToggle"><button data-city="1" class="active">İstanbul</button><button data-city="2">Amsterdam</button></div></div>
+   <div class="map-box"><div id="map"></div><div id="mapMessage" hidden></div></div>
+   <div class="legend"><span><i class="high"></i><span data-i="high">Yüksek</span></span><span><i class="medium"></i><span data-i="medium">Orta</span></span><span><i class="low"></i><span data-i="low">Düşük</span></span><span><i class="done"></i><span data-i="done">Tamamlandı</span></span></div>
+  </article>
+  <article class="panel report-panel"><div class="panel-head"><div><h2 data-i="comparison">Şehir karşılaştırması</h2><p data-i="comparisonHint">Tamamlanan örnek görevler</p></div></div><div id="comparison"></div><hr><div class="mini"><h3 data-i="municipality">Belediye entegrasyonu</h3><p data-i="mockDesc">Mock API, seçili şehrin örnek bakım verilerini döndürür.</p><button class="secondary" id="mock" data-i="mockButton">Örnek JSON yanıtı</button><pre id="mockOutput" hidden></pre></div></article>
+ </section>
+ <section class="panel list-panel" id="list"><div class="panel-head list-head"><div><h2 data-i="list">Arıza ve iş emri listesi</h2><p id="recordCount"></p></div><div class="filters"><label><span data-i="city">Şehir</span><select id="filterCity"><option value="0" data-i="allCities">Tüm şehirler</option><option value="1">İstanbul</option><option value="2">Amsterdam</option></select></label><label><span data-i="status">Durum</span><select id="filterStatus"><option value="all" data-i="allStatuses">Tümü</option><option value="waiting" data-i="waiting">Bekliyor</option><option value="progress" data-i="progress">İşlemde</option><option value="done" data-i="done">Tamamlandı</option></select></label></div></div>
+ <div class="table-scroll"><table><thead><tr><th data-i="record">Kayıt</th><th data-i="type">Arıza türü</th><th data-i="city">Şehir</th><th data-i="priority">Öncelik</th><th data-i="order">İş emri</th><th data-i="status">Durum</th><th data-i="repairTime">Onarım süresi</th><th data-i="action">İşlem</th></tr></thead><tbody id="rows"></tbody></table></div><p id="empty" hidden data-i="empty">Kayıt bulunamadı.</p>
+ </section>
+ <footer><div><strong>BIKE-BAKIM · v1.0</strong><p data-i="footer">P24 öğrenci prototipi · Gerçek belediye verisi içermez. Kayıtlar bu tarayıcıda saklanır.</p></div><div class="footer-actions"><button class="secondary" id="export" data-i="export">JSON indir</button><button class="secondary" id="restore" data-i="restore">JSON yükle</button><input type="file" id="importFile" accept=".json,application/json" hidden><button class="secondary" id="reset" data-i="reset">Örnekleri sıfırla</button><a href="BIKE-BAKIM_Prototip.zip" download data-i="source">Kaynak kod</a><a href="tests.html" data-i="tests">Test raporu</a></div></footer>
+</main>
+<dialog id="reportDialog"><form id="reportForm"><div class="dialog-head"><div><h2 data-i="newReport">Arıza bildir</h2><p data-i="formHint">Konum ve arıza türünü belirtin.</p></div><button class="close" type="button" aria-label="Kapat" data-close="reportDialog">×</button></div>
+<label><span data-i="city">Şehir</span><select id="reportCity" name="cityId"><option value="1">İstanbul</option><option value="2">Amsterdam</option></select></label>
+<label><span data-i="type">Arıza türü</span><select id="reportType" name="type"></select></label>
+<div class="preview-priority"><span data-i="priority">Öncelik</span><b id="priorityPreview"></b></div>
+<div class="coordinates"><label><span data-i="latitude">Enlem</span><input id="lat" name="lat" type="number" step="any" required></label><label><span data-i="longitude">Boylam</span><input id="lng" name="lng" type="number" step="any" required></label></div>
+<p class="small" data-i="coordinateHint">Haritadan konum seçebilir veya koordinatları düzenleyebilirsiniz.</p>
+<label><span data-i="description">Açıklama</span><textarea name="description" id="description" maxlength="300" rows="3" required></textarea></label>
+<p id="formError" class="error" hidden></p><div class="dialog-actions"><button type="button" class="secondary" data-close="reportDialog" data-i="cancel">İptal</button><button type="submit" class="primary" data-i="save">Bildirimi kaydet</button></div></form></dialog>
+<dialog id="detailDialog"><div class="dialog-head"><h2 data-i="details">Arıza detayı</h2><button type="button" class="close" data-close="detailDialog" aria-label="Kapat">×</button></div><div id="detailBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

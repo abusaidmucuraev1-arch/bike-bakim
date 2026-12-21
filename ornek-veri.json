@@ -1,0 +1,275 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Örnek bisikletli",
+      "role": "cyclist"
+    },
+    {
+      "id": 2,
+      "name": "Örnek bakım ekibi",
+      "role": "crew"
+    }
+  ],
+  "cities": [
+    {
+      "id": 1,
+      "name": "İstanbul",
+      "en": "Istanbul",
+      "country": "Türkiye",
+      "lat": 41.015,
+      "lng": 28.979
+    },
+    {
+      "id": 2,
+      "name": "Amsterdam",
+      "en": "Amsterdam",
+      "country": "Hollanda",
+      "lat": 52.3676,
+      "lng": 4.9041
+    }
+  ],
+  "reports": [
+    {
+      "id": 1,
+      "userId": 1,
+      "cityId": 1,
+      "type": "pothole",
+      "lat": 41.026,
+      "lng": 28.974,
+      "priority": "high",
+      "description": "Yol çukuru – örnek pilot kaydı",
+      "reportedAt": "2026-12-01T06:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "userId": 1,
+      "cityId": 1,
+      "type": "obstacle",
+      "lat": 41.009,
+      "lng": 28.962,
+      "priority": "high",
+      "description": "Tehlikeli engel – örnek pilot kaydı",
+      "reportedAt": "2026-12-02T06:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "userId": 1,
+      "cityId": 1,
+      "type": "sign",
+      "lat": 41.043,
+      "lng": 28.994,
+      "priority": "medium",
+      "description": "Kırık tabela – örnek pilot kaydı",
+      "reportedAt": "2026-12-03T06:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "userId": 1,
+      "cityId": 1,
+      "type": "surface",
+      "lat": 40.991,
+      "lng": 29.028,
+      "priority": "medium",
+      "description": "Bozuk yol yüzeyi – örnek pilot kaydı",
+      "reportedAt": "2026-12-04T06:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "userId": 1,
+      "cityId": 1,
+      "type": "marking",
+      "lat": 41.016,
+      "lng": 29.011,
+      "priority": "low",
+      "description": "Silinmiş yol çizgisi – örnek pilot kaydı",
+      "reportedAt": "2026-12-05T06:00:00.000Z"
+    },
+    {
+      "id": 6,
+      "userId": 1,
+      "cityId": 1,
+      "type": "pothole",
+      "lat": 41.038,
+      "lng": 29.003,
+      "priority": "high",
+      "description": "Yol çukuru – örnek pilot kaydı",
+      "reportedAt": "2026-12-06T06:00:00.000Z"
+    },
+    {
+      "id": 7,
+      "userId": 1,
+      "cityId": 1,
+      "type": "obstacle",
+      "lat": 41.002,
+      "lng": 28.951,
+      "priority": "high",
+      "description": "Tehlikeli engel – örnek pilot kaydı",
+      "reportedAt": "2026-12-07T06:00:00.000Z"
+    },
+    {
+      "id": 8,
+      "userId": 1,
+      "cityId": 2,
+      "type": "pothole",
+      "lat": 52.373,
+      "lng": 4.892,
+      "priority": "high",
+      "description": "Yol çukuru – örnek pilot kaydı",
+      "reportedAt": "2026-12-01T06:00:00.000Z"
+    },
+    {
+      "id": 9,
+      "userId": 1,
+      "cityId": 2,
+      "type": "obstacle",
+      "lat": 52.359,
+      "lng": 4.877,
+      "priority": "high",
+      "description": "Tehlikeli engel – örnek pilot kaydı",
+      "reportedAt": "2026-12-02T06:00:00.000Z"
+    },
+    {
+      "id": 10,
+      "userId": 1,
+      "cityId": 2,
+      "type": "sign",
+      "lat": 52.366,
+      "lng": 4.931,
+      "priority": "medium",
+      "description": "Kırık tabela – örnek pilot kaydı",
+      "reportedAt": "2026-12-03T06:00:00.000Z"
+    },
+    {
+      "id": 11,
+      "userId": 1,
+      "cityId": 2,
+      "type": "surface",
+      "lat": 52.382,
+      "lng": 4.91,
+      "priority": "medium",
+      "description": "Bozuk yol yüzeyi – örnek pilot kaydı",
+      "reportedAt": "2026-12-04T06:00:00.000Z"
+    },
+    {
+      "id": 12,
+      "userId": 1,
+      "cityId": 2,
+      "type": "marking",
+      "lat": 52.349,
+      "lng": 4.9,
+      "priority": "low",
+      "description": "Silinmiş yol çizgisi – örnek pilot kaydı",
+      "reportedAt": "2026-12-05T06:00:00.000Z"
+    },
+    {
+      "id": 13,
+      "userId": 1,
+      "cityId": 2,
+      "type": "pothole",
+      "lat": 52.365,
+      "lng": 4.915,
+      "priority": "high",
+      "description": "Yol çukuru – örnek pilot kaydı",
+      "reportedAt": "2026-12-06T06:00:00.000Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": 1,
+      "reportId": 1,
+      "crewId": 2,
+      "status": "done",
+      "start": "2026-12-01T08:00:00.000Z",
+      "end": "2026-12-01T09:30:00.000Z"
+    },
+    {
+      "id": 2,
+      "reportId": 2,
+      "crewId": 2,
+      "status": "done",
+      "start": "2026-12-02T08:00:00.000Z",
+      "end": "2026-12-02T11:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "reportId": 3,
+      "crewId": 2,
+      "status": "done",
+      "start": "2026-12-03T08:00:00.000Z",
+      "end": "2026-12-03T12:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "reportId": 4,
+      "crewId": 2,
+      "status": "done",
+      "start": "2026-12-04T08:00:00.000Z",
+      "end": "2026-12-04T10:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "reportId": 5,
+      "crewId": 2,
+      "status": "done",
+      "start": "2026-12-05T08:00:00.000Z",
+      "end": "2026-12-05T13:00:00.000Z"
+    },
+    {
+      "id": 6,
+      "reportId": 6,
+      "crewId": 2,
+      "status": "progress",
+      "start": "2026-12-21T18:48:20.458Z",
+      "end": null
+    },
+    {
+      "id": 7,
+      "reportId": 8,
+      "crewId": 2,
+      "status": "done",
+      "start": "2026-12-01T08:00:00.000Z",
+      "end": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": 8,
+      "reportId": 9,
+      "crewId": 2,
+      "status": "done",
+      "start": "2026-12-02T08:00:00.000Z",
+      "end": "2026-12-02T10:30:00.000Z"
+    },
+    {
+      "id": 9,
+      "reportId": 10,
+      "crewId": 2,
+      "status": "done",
+      "start": "2026-12-03T08:00:00.000Z",
+      "end": "2026-12-03T11:30:00.000Z"
+    },
+    {
+      "id": 10,
+      "reportId": 11,
+      "crewId": 2,
+      "status": "done",
+      "start": "2026-12-04T08:00:00.000Z",
+      "end": "2026-12-04T09:30:00.000Z"
+    },
+    {
+      "id": 11,
+      "reportId": 12,
+      "crewId": 2,
+      "status": "done",
+      "start": "2026-12-05T08:00:00.000Z",
+      "end": "2026-12-05T12:30:00.000Z"
+    },
+    {
+      "id": 12,
+      "reportId": 13,
+      "crewId": 2,
+      "status": "progress",
+      "start": "2026-12-21T18:48:20.459Z",
+      "end": null
+    }
+  ]
+}
